@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gelato do Coração – Sorvetes Artesanais</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #FFF8F0;
+    --blush: #F5D0BA;
+    --coral: #E8714A;
+    --raspberry: #C13060;
+    --mint: #3DAB7B;
+    --cocoa: #3A1F10;
+    --sand: #F2E4D0;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--cocoa);
+    overflow-x: hidden;
+  }
+
+  
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 5%;
+    background: rgba(255,248,240,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(232,113,74,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--raspberry);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--cocoa);
+    font-size: 0.9rem;
+    font-weight: 400;
+    opacity: 0.75;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links a:hover { opacity: 1; color: var(--coral); }
+
+  .btn-nav {
+    background: var(--coral);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.4rem;
+    border-radius: 40px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-nav:hover { background: var(--raspberry); transform: scale(1.03); }
+
+ 
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 5% 4rem;
+    gap: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    background: var(--blush);
+    opacity: 0.5;
+    z-index: 0;
+  }
+
+  .hero-text { position: relative; z-index: 1; }
+
+  .hero-eyebrow {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 1.2rem;
+    border-bottom: 2px solid var(--coral);
+    padding-bottom: 0.2rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    line-height: 1.08;
+    color: var(--cocoa);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--raspberry);
+  }
+
+  .hero-desc {
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: var(--cocoa);
+    opacity: 0.7;
+    max-width: 440px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--raspberry);
+    color: white;
+    border: none;
+    padding: 0.9rem 2.2rem;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.15s;
+  }
+
+  .btn-primary:hover { background: var(--coral); transform: translateY(-2px); }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--cocoa);
+    border: 1.5px solid var(--cocoa);
+    padding: 0.85rem 2rem;
+    border-radius: 40px;
+    font-size: 1rem;
+    font-weight: 400;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    display: inline-block;
+    opacity: 0.6;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+
+  .btn-ghost:hover { opacity: 1; transform: translateY(-2px); }
+
+ 
+  .hero-visual {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .scoop-display {
+    position: relative;
+    width: 340px;
+    height: 380px;
+  }
+
+  .scoop-display svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 12px 32px rgba(193,48,96,0.18));
+  }
+
+  /* RIBBON */
+  .ribbon {
+    background: var(--coral);
+    color: white;
+    text-align: center;
+    padding: 0.9rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+ 
+  .section { padding: 6rem 5%; }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--coral);
+    margin-bottom: 0.8rem;
+  }
+
+  .section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    color: var(--cocoa);
+    margin-bottom: 1rem;
+    line-height: 1.15;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    opacity: 0.65;
+    max-width: 540px;
+    line-height: 1.7;
+    margin-bottom: 3.5rem;
+  }
+
+  .flavors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .flavor-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem 1.5rem 1.5rem;
+    text-align: center;
+    border: 1.5px solid var(--sand);
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: default;
+  }
+
+  .flavor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(58,31,16,0.1);
+  }
+
+  .flavor-emoji {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .flavor-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    color: var(--cocoa);
+    margin-bottom: 0.4rem;
+  }
+
+  .flavor-desc {
+    font-size: 0.85rem;
+    color: var(--cocoa);
+    opacity: 0.55;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+
+  .flavor-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+  }
+
+  .tag-new { background: #FDE8D6; color: #C13060; }
+  .tag-classic { background: #D6EDE4; color: #1A7050; }
+  .tag-special { background: #F5D0D8; color: #8B1A3A; }
+
+ 
+  .how-bg {
+    background: var(--cocoa);
+    color: var(--cream);
+  }
+
+  .how-bg .section-label { color: var(--blush); }
+  .how-bg .section h2 { color: var(--cream); }
+  .how-bg .section-sub { color: var(--cream); }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem;
+  }
+
+  .step {
+    padding: 2rem;
+    background: rgba(255,255,255,0.05);
+    border-radius: 16px;
+    border: 1px solid rgba(255,248,240,0.1);
+  }
+
+  .step-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--coral);
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .step h3 {
+    font-size: 1.05rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: var(--cream);
+  }
+
+  .step p {
+    font-size: 0.875rem;
+    line-height: 1.65;
+    opacity: 0.6;
+  }
+
+ 
+  .depos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .depo {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.75rem;
+    border: 1.5px solid var(--sand);
+  }
+
+  .stars {
+    color: var(--coral);
+    font-size: 1rem;
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+  }
+
+  .depo p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--cocoa);
+    opacity: 0.75;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .depo-author {
+    font-weight: 500;
+    font-size: 0.9rem;
+    color: var(--raspberry);
+  }
+
+ 
+  .cta-section {
+    background: linear-gradient(135deg, var(--raspberry) 0%, var(--coral) 100%);
+    color: white;
+    text-align: center;
+    padding: 6rem 5%;
+  }
+
+  .cta-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .cta-section p {
+    font-size: 1rem;
+    opacity: 0.85;
+    max-width: 500px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .btn-white {
+    background: white;
+    color: var(--raspberry);
+    border: none;
+    padding: 1rem 2.8rem;
+    border-radius: 40px;
+    font-size: 1.05rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-white:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.2); }
+
+ 
+  footer {
+    background: var(--cocoa);
+    color: var(--cream);
+    padding: 3rem 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  footer .foot-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--blush);
+  }
+
+  footer p {
+    font-size: 0.8rem;
+    opacity: 0.45;
+  }
+ 
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; padding-top: 7rem; text-align: center; }
+    .hero-desc { margin-left: auto; margin-right: auto; }
+    .hero-cta { justify-content: center; }
+    .hero-visual { order: -1; }
+    .scoop-display { width: 220px; height: 250px; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+ 
+<nav>
+  <span class="nav-logo">Gelato do Coração</span>
+  <ul class="nav-links">
+    <li><a href="#sabores">Sabores</a></li>
+    <li><a href="#como-funciona">Como funciona</a></li>
+    <li><a href="#depoimentos">Avaliações</a></li>
+  </ul>
+  <button class="btn-nav" onclick="document.getElementById('pedido').scrollIntoView({behavior:'smooth'})">Pedir agora</button>
+</nav>
+
+ 
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-eyebrow">Sorvetes Artesanais</span>
+    <h1>O sorvete que você <em>sempre sonhou</em> comer</h1>
+    <p class="hero-desc">Feito com frutas frescas, ingredientes naturais e muito carinho. Cada colherada é uma viagem de sabor que nunca esquece.</p>
+    <div class="hero-cta">
+      <a href="#sabores" class="btn-primary">Ver sabores</a>
+      <a href="#como-funciona" class="btn-ghost">Como funciona</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="scoop-display">
+      <svg viewBox="0 0 340 380" xmlns="http://www.w3.org/2000/svg">
+        <!-- casquinha -->
+        <polygon points="170,370 90,200 250,200" fill="#D4864A" opacity="0.9"/>
+        <line x1="170" y1="370" x2="170" y2="200" stroke="#B8703A" stroke-width="1.5" opacity="0.6"/>
+        <line x1="130" y1="200" x2="150" y2="340" stroke="#B8703A" stroke-width="1" opacity="0.4"/>
+        <line x1="210" y1="200" x2="190" y2="340" stroke="#B8703A" stroke-width="1" opacity="0.4"/>
+        <!-- bola de sorvete morango -->
+        <ellipse cx="170" cy="200" rx="80" ry="16" fill="#C13060" opacity="0.25"/>
+        <circle cx="170" cy="155" r="72" fill="#E8436E"/>
+        <!-- bola cima - baunilha -->
+        <ellipse cx="170" cy="156" rx="72" ry="14" fill="#C13060" opacity="0.3"/>
+        <circle cx="158" cy="100" r="60" fill="#FAE8C0"/>
+        <!-- bola cima - morango menorzinho -->
+        <ellipse cx="158" cy="100" rx="60" ry="12" fill="#D4B870" opacity="0.35"/>
+        <circle cx="180" cy="58" r="46" fill="#D94E6F"/>
+        <!-- detalhe topo -->
+        <circle cx="190" cy="35" r="8" fill="#F5F5DC" opacity="0.7"/>
+        <!-- chantilly top -->
+        <ellipse cx="180" cy="18" rx="22" ry="10" fill="white" opacity="0.9"/>
+        <ellipse cx="175" cy="10" rx="14" ry="8" fill="white" opacity="0.85"/>
+        <circle cx="178" cy="5" r="7" fill="white" opacity="0.8"/>
+        <!-- cereja no topo -->
+        <circle cx="178" cy="2" r="7" fill="#C0392B"/>
+        <path d="M178 -4 Q192 -18 196 -10" stroke="#3DAB7B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- polvilho na bola maior -->
+        <circle cx="145" cy="140" r="3" fill="white" opacity="0.5"/>
+        <circle cx="195" cy="130" r="2.5" fill="white" opacity="0.4"/>
+        <circle cx="160" cy="170" r="2" fill="white" opacity="0.4"/>
+        <circle cx="190" cy="160" r="3" fill="white" opacity="0.35"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+ 
+<div class="ribbon">
+  🍦 Entrega em até 30 min &nbsp;·&nbsp; 🌿 100% natural &nbsp;·&nbsp; ❤️ Feito com amor artesanal &nbsp;·&nbsp; 🚚 Frete grátis acima de R$50
+</div>
+
+ 
+<section class="section" id="sabores">
+  <p class="section-label">Nosso cardápio</p>
+  <h2>Sabores que contam histórias</h2>
+  <p class="section-sub">Mais de 20 sabores disponíveis, feitos diariamente com ingredientes frescos e receitas que passam de geração em geração.</p>
+
+  <div class="flavors-grid">
+    <div class="flavor-card">
+      <span class="flavor-emoji">🍓</span>
+      <p class="flavor-name">Morango da Horta</p>
+      <p class="flavor-desc">Morangos colhidos frescos, levemente açucarados, cremosos e perfumados.</p>
+      <span class="flavor-tag tag-classic">Clássico</span>
+    </div>
+    <div class="flavor-card">
+      <span class="flavor-emoji">🍫</span>
+      <p class="flavor-name">Chocolate Belga</p>
+      <p class="flavor-desc">Cacau 70% com um toque de flor de sal para intensificar o sabor.</p>
+      <span class="flavor-tag tag-classic">Clássico</span>
+    </div>
+    <div class="flavor-card">
+      <span class="flavor-emoji">🥭</span>
+      <p class="flavor-name">Manga com Tajín</p>
+      <p class="flavor-desc">Manga Haden madura com pitada de pimenta e limão. Refrescante e ousado.</p>
+      <span class="flavor-tag tag-new">Novidade</span>
+    </div>
+    <div class="flavor-card">
+      <span class="flavor-emoji">🫐</span>
+      <p class="flavor-name">Mirtilo & Lavanda</p>
+      <p class="flavor-desc">Combinação floral e frutada que surpreende a cada colherada.</p>
+      <span class="flavor-tag tag-special">Especial</span>
+    </div>
+    <div class="flavor-card">
+      <span class="flavor-emoji">🍑</span>
+      <p class="flavor-name">Pêssego Grelhado</p>
+      <p class="flavor-desc">Pêssego caramelizado no forno com baunilha de Madagascar.</p>
+      <span class="flavor-tag tag-new">Novidade</span>
+    </div>
+    <div class="flavor-card">
+      <span class="flavor-emoji">🌿</span>
+      <p class="flavor-name">Matcha & Mel</p>
+      <p class="flavor-desc">Chá matcha japonês premium com mel artesanal de abelhas nativas.</p>
+      <span class="flavor-tag tag-special">Especial</span>
+    </div>
+  </div>
+</section>
+
+ 
+<section class="how-bg" id="como-funciona">
+  <div class="section">
+    <p class="section-label">O processo</p>
+    <h2>Da fruta à colherada</h2>
+    <p class="section-sub">Transparência em cada etapa. Sabemos exatamente de onde vêm nossos ingredientes e como chegam até você.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Escolhemos os ingredientes</h3>
+        <p>Frutas da estação, laticínios locais e aditivos zero. Compramos de produtores parceiros toda semana.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Produzimos artesanalmente</h3>
+        <p>Pequenos lotes preparados diariamente na nossa cozinha. Sem conservantes, sem corantes artificiais.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Você escolhe e pede</h3>
+        <p>Pelo site, WhatsApp ou nossa loja física. Montamos o seu pedido na hora com os sabores que você quiser.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h3>Entregamos rapidinho</h3>
+        <p>Em embalagem térmica especial que mantém o sorvete perfeito até a sua porta, em até 30 minutos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="section" id="depoimentos">
+  <p class="section-label">Quem já provou</p>
+  <h2>Cada cliente, uma história doce</h2>
+  <p class="section-sub">Mais de 4.000 pedidos entregues. Veja o que as pessoas estão dizendo sobre a gente.</p>
+
+  <div class="depos-grid">
+    <div class="depo">
+      <div class="stars">★★★★★</div>
+      <p>"O sorvete de mirtilo com lavanda me transportou para um jardim de primavera. Nunca comi algo tão sofisticado e ao mesmo tempo tão nostálgico."</p>
+      <span class="depo-author">— Ana Cláudia M.</span>
+    </div>
+    <div class="depo">
+      <div class="stars">★★★★★</div>
+      <p>"Pedi para o aniversário da minha filha e a festa inteira parou quando chegou o sorvete. A embalagem é linda e o sabor, então... impossível de esquecer."</p>
+      <span class="depo-author">— Ricardo F.</span>
+    </div>
+    <div class="depo">
+      <div class="stars">★★★★★</div>
+      <p>"Finalmente um sorvete que não tem aquele gosto artificial. O de morango parece que acabei de morder a fruta. Virei cliente fiel."</p>
+      <span class="depo-author">— Fernanda S.</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-section" id="pedido">
+  <h2>Pronto para sua próxima colherada?</h2>
+  <p>Faça seu pedido agora e receba em até 30 minutos. Primeira compra com 10% de desconto usando o código <strong>GELATO10</strong>.</p>
+  <a href="https://wa.me/5534999999999?text=Ol%C3%A1!%20Quero%20fazer%20um%20pedido%20de%20sorvete%20🍦" class="btn-white">Pedir pelo WhatsApp</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="foot-logo">Gelato do Coração</span>
+  <p>© 2025 Gelato do Coração · Feito com amor artesanal</p>
+  <p style="opacity:0.35; font-size:0.75rem;">Uberlândia, MG</p>
+</footer>
+
+</body>
+</html>
